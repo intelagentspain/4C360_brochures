@@ -9,3 +9,10 @@ run = ["sh", "-c", "npm run start"]
 [[ports]]
 localPort = 4173
 externalPort = 80
+
+[[ports]]
+localPort = 4174
+externalPort = 3000
+
+[agent]
+expertMode = true
