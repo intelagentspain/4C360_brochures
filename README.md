@@ -12,6 +12,7 @@ Standalone public microsite for interactive 4C360 solution brochures.
 - `/4c360/osh`
 - `/4c360/retail-compliance`
 - `/4c360/assets`
+- `/4c360/workforce`
 - `/brochure`
 - `/brochure/properties`
 - `/brochure/fm`
@@ -19,6 +20,7 @@ Standalone public microsite for interactive 4C360 solution brochures.
 - `/brochure/osh`
 - `/brochure/retail-compliance`
 - `/brochure/assets`
+- `/brochure/workforce`
 
 ## Local Run
 
