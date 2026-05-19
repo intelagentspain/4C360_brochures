@@ -14,8 +14,8 @@ import {
   Flame,
   Leaf,
   Mic,
-  MicOff,
   Network,
+  PhoneOff,
   Radar,
   Search,
   ShieldCheck,
@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 
 type Audience = 'Executive' | 'Operations' | 'Property Management' | 'Field Teams' | 'Residents' | 'Compliance' | 'HSE' | 'Marine' | 'Contractors' | 'Retail';
-type SolutionSlug = 'properties' | 'fm' | 'marine' | 'osh' | 'retail-compliance';
+type SolutionSlug = 'properties' | 'fm' | 'marine' | 'osh' | 'retail-compliance' | 'assets';
 
 interface SolutionModule {
   id: string;
@@ -62,7 +62,7 @@ interface Solution {
   ctas: string[];
 }
 
-const SOLUTIONS_AGENT_ID = import.meta.env.VITE_ELEVENLABS_SOLUTIONS_AGENT_ID as string | undefined;
+const SOLUTIONS_AGENT_ID = (import.meta.env.VITE_ELEVENLABS_SOLUTIONS_AGENT_ID as string | undefined)?.trim();
 const DEMO_URL = 'https://calendly.com/4c360/intro-meeting';
 
 const audiences: Array<'All' | Audience> = ['All', 'Executive', 'Operations', 'Property Management', 'Field Teams', 'Residents', 'Compliance', 'HSE', 'Marine', 'Retail'];
@@ -268,7 +268,7 @@ const solutions: Solution[] = [
         category: 'Service Delivery',
         icon: TicketCheck,
         accent: '#00C6FF',
-        audiences: ['Operations', 'Property Management'],
+        audiences: ['Executive', 'Operations', 'Property Management'],
         summary: 'A service request command layer for intake, assignment, escalation, resident/client communication, and closure.',
         outcomes: ['Protect SLA commitments', 'Improve dispatch speed', 'Reduce missed follow-ups', 'Close jobs with evidence'],
         workflows: ['Receive request', 'Classify priority', 'Assign technician or vendor', 'Close and confirm'],
@@ -278,13 +278,29 @@ const solutions: Solution[] = [
         clientValue: 'Keeps every service request visible and controlled from intake to close.',
       },
       {
+        id: 'snapfix',
+        name: 'SnapFix',
+        tagline: 'Photo-first issue capture',
+        category: 'Defect and Issue Capture',
+        icon: Sparkles,
+        accent: '#E11D2E',
+        audiences: ['Operations', 'Field Teams', 'Property Management'],
+        summary: 'A fast capture flow for defects, breakdowns, leaks, safety observations, cleaning issues, and client-reported problems, with AI-assisted classification and routing.',
+        outcomes: ['Reduce friction in reporting issues', 'Improve first-time triage accuracy', 'Route defects to the right team faster', 'Capture stronger before-and-after evidence'],
+        workflows: ['Take or upload photo', 'AI classifies issue and location context', 'Confirm priority and asset', 'Create ticket or work order'],
+        aiCapabilities: ['Image-assisted classification', 'Priority suggestions', 'Duplicate issue detection', 'Structured description drafting'],
+        kpis: ['Issues captured', 'Classification accuracy', 'Duplicate rate', 'Time to dispatch', 'Evidence completeness'],
+        integrations: ['ServiceDesk', 'FieldOps', 'FacilityCore', 'ResidentPortal', 'Notifications'],
+        clientValue: 'Turns informal issue reporting into clean operational data that can be assigned, tracked, and evidenced.',
+      },
+      {
         id: 'fieldops',
         name: 'FieldOps',
         tagline: 'Mobile workforce and inspection execution',
         category: 'Mobile Operations',
         icon: ClipboardCheck,
         accent: '#E11D2E',
-        audiences: ['Operations', 'Field Teams', 'Compliance'],
+        audiences: ['Executive', 'Operations', 'Field Teams', 'Compliance', 'Property Management'],
         summary: 'A mobile execution layer for technicians, supervisors, inspectors, cleaning teams, security checks, and subcontractors working across large portfolios.',
         outcomes: ['Digitize field checklists and job completion', 'Capture GPS, readings, photos, voice notes, and signatures', 'Standardize inspections across sites and contracts', 'Turn failed checks into follow-up work automatically'],
         workflows: ['Dispatch mobile tasks or inspection surveys', 'Guide the user through job-specific checks', 'Capture required evidence and supervisor sign-off', 'Submit live results to dashboards and client reports'],
@@ -374,6 +390,22 @@ const solutions: Solution[] = [
         clientValue: 'Makes compliance and QHSE visible, evidenced, and connected to the teams responsible for action.',
       },
       {
+        id: 'evidencevault',
+        name: 'EvidenceVault',
+        tagline: 'Proof of service and audit evidence',
+        category: 'Evidence and Assurance',
+        icon: ClipboardList,
+        accent: '#7C3AED',
+        audiences: ['Executive', 'Operations', 'Compliance', 'Property Management'],
+        summary: 'A searchable evidence layer for job photos, readings, signatures, statutory certificates, inspection results, client reports, and corrective action proof.',
+        outcomes: ['Reduce evidence hunting', 'Make service claims defensible', 'Support audits and client reviews', 'Connect proof to assets, tickets, and contracts'],
+        workflows: ['Capture evidence during the job', 'Link proof to asset, ticket, or obligation', 'Review completeness', 'Prepare client or audit pack'],
+        aiCapabilities: ['Evidence classification', 'Missing proof detection', 'Service summary drafting', 'Audit-pack readiness checks'],
+        kpis: ['Evidence completeness', 'Jobs with proof', 'Expired documents', 'Audit pack readiness'],
+        integrations: ['FieldOps', 'ServiceDesk', 'QHSE Assurance', 'ClientPortal'],
+        clientValue: 'Makes FM performance provable, not just reported.',
+      },
+      {
         id: 'clientportal',
         name: 'ClientPortal',
         tagline: 'Client reporting and service transparency',
@@ -403,11 +435,11 @@ const solutions: Solution[] = [
     name: '4C360 Retail Compliance',
     label: 'Retail Governance, Risk & Compliance',
     headline: 'Compliance intelligence for retail networks, stores, vendors, and operating evidence.',
-    subheadline: 'Connect obligations, controls, policies, audits, store checks, incidents, third parties, evidence, and management reporting into one AI-assisted compliance operating model.',
+    subheadline: 'Connect obligations, controls, policies, FieldOps store checks, audits, incidents, third parties, evidence, and management reporting into one AI-assisted compliance operating model.',
     audience: 'Retail groups, franchise operators, compliance teams, store operations, internal audit, risk leaders, and executive management',
     accent: '#22D3EE',
     icon: Building2,
-    stats: [['Stores', 'Control visibility'], ['Obligations', 'Tracked to evidence'], ['AI', 'Risk and gap guidance'], ['Audit', 'Ready packs']],
+    stats: [['Stores', 'FieldOps execution'], ['Obligations', 'Tracked to evidence'], ['AI', 'Risk and gap guidance'], ['Audit', 'Ready packs']],
     modules: [
       {
         id: 'retailcommand',
@@ -422,7 +454,7 @@ const solutions: Solution[] = [
         workflows: ['Review compliance pulse', 'Drill into region or store risk', 'Open overdue action or control gap', 'Generate management summary'],
         aiCapabilities: ['Executive compliance summaries', 'Risk trend explanations', 'Hotspot detection', 'Recommended next actions'],
         kpis: ['Compliance score', 'Overdue actions', 'High-risk stores', 'Control effectiveness', 'Audit readiness'],
-        integrations: ['Obligations register', 'Evidence repository', 'Audit workflows', 'Notifications'],
+        integrations: ['FieldOps', 'Obligations register', 'Evidence repository', 'Audit workflows', 'Notifications'],
         clientValue: 'Turns retail compliance from periodic reporting into a live management system.',
       },
       {
@@ -438,7 +470,7 @@ const solutions: Solution[] = [
         workflows: ['Create obligation', 'Assign owner and review cycle', 'Attach required evidence', 'Monitor status and escalation'],
         aiCapabilities: ['Obligation summaries', 'Renewal risk prompts', 'Evidence requirement suggestions', 'Compliance impact explanations'],
         kpis: ['Open obligations', 'Overdue reviews', 'Upcoming renewals', 'Evidence coverage'],
-        integrations: ['Evidence repository', 'Notifications', 'Store checks'],
+        integrations: ['FieldOps', 'Evidence repository', 'Notifications', 'Store checks'],
         clientValue: 'Keeps commitments visible, owned, and backed by proof.',
       },
       {
@@ -451,10 +483,10 @@ const solutions: Solution[] = [
         audiences: ['Compliance', 'Operations', 'Retail'],
         summary: 'A reusable control library for store operations, cash handling, privacy, safety, stock, vendor governance, approvals, and customer-facing processes.',
         outcomes: ['Standardize control expectations', 'Map controls to obligations and risks', 'Identify weak or failed controls', 'Support repeatable assurance'],
-        workflows: ['Define control', 'Map to obligation and owner', 'Schedule testing', 'Record exceptions and actions'],
+        workflows: ['Define control', 'Map to obligation and owner', 'Schedule FieldOps testing', 'Record exceptions and actions'],
         aiCapabilities: ['Control wording improvement', 'Control gap detection', 'Testing suggestions', 'Exception summaries'],
         kpis: ['Controls active', 'Controls tested', 'Failed controls', 'Control maturity'],
-        integrations: ['Audit & Assurance', 'Risk Register', 'Evidence repository'],
+        integrations: ['FieldOps', 'Audit & Assurance', 'Risk Register', 'Evidence repository'],
         clientValue: 'Makes compliance expectations operational and measurable across every store and team.',
       },
       {
@@ -465,13 +497,45 @@ const solutions: Solution[] = [
         icon: ClipboardCheck,
         accent: '#E11D2E',
         audiences: ['Retail', 'Field Teams', 'Compliance'],
-        summary: 'Mobile store audits and checks for merchandising, safety, customer notices, cash controls, hygiene, asset condition, documentation, and operational standards.',
-        outcomes: ['Run consistent store checks', 'Capture photo evidence', 'Find repeat non-compliance', 'Turn failed checks into actions'],
-        workflows: ['Select store checklist', 'Capture pass/fail checks and photos', 'Flag failed controls', 'Submit for review and action'],
-        aiCapabilities: ['Checklist generation', 'Photo evidence prompts', 'Failed-item classification', 'Store risk summary'],
-        kpis: ['Checks completed', 'Failed items', 'Evidence completeness', 'Repeat findings'],
+        summary: 'FieldOps-powered store audits and checks for merchandising, safety, customer notices, cash controls, hygiene, asset condition, documentation, and operational standards.',
+        outcomes: ['Run consistent store checks', 'Capture photo evidence', 'Find repeat non-compliance', 'Turn failed checks into actions', 'Compare store readiness by region'],
+        workflows: ['Select FieldOps checklist', 'Capture pass/fail checks and photos', 'Flag failed controls', 'Submit live result for review and action'],
+        aiCapabilities: ['Checklist generation', 'Photo evidence prompts', 'Failed-item classification', 'Store risk summary', 'Regional trend explanation'],
+        kpis: ['Checks completed', 'Failed items', 'Evidence completeness', 'Repeat findings', 'Store readiness score'],
         integrations: ['FieldOps', 'ServiceDesk', 'Evidence repository'],
         clientValue: 'Connects field assurance to live compliance dashboards instead of static audit forms.',
+      },
+      {
+        id: 'fieldops',
+        name: 'FieldOps',
+        tagline: 'Retail field compliance execution engine',
+        category: 'Mobile Execution',
+        icon: ClipboardCheck,
+        accent: '#E11D2E',
+        audiences: ['Executive', 'Retail', 'Field Teams', 'Compliance', 'Operations'],
+        summary: 'The mobile execution engine for retail compliance: store visits, remote self-certifications, franchise checks, mystery/shop-floor audits, loss-prevention walks, food/safety checks, vendor visits, QR submissions, and evidence capture.',
+        outcomes: ['Digitize store visits and control checks', 'Capture photo, GPS, signature, QR, and reading evidence', 'Distribute surveys by QR, email, link, role, store, or region', 'Feed live submissions into compliance dashboards', 'Create issues automatically from failed answers'],
+        workflows: ['AI generates checklist by process, risk, or store type', 'Assign to store, region, vendor, role, or public QR', 'Capture answers, evidence, comments, and sign-off', 'Trigger remediation, incident, or evidence review'],
+        aiCapabilities: ['Checklist generation by store process', 'Copilot guidance for field auditors', 'Evidence requirement suggestions', 'Failed-item action drafting', 'Live submission summaries', 'Repeat non-compliance detection'],
+        kpis: ['Mobile submissions', 'Stores checked', 'Failed checks', 'Evidence files', 'Review cycle', 'Auto-created issues'],
+        integrations: ['Store Assurance', 'Controls Library', 'Evidence Repository', 'Issues & Remediation', 'Policy & Attestation', 'Notifications'],
+        clientValue: 'Makes retail compliance executable at store level, not just documented at head office.',
+      },
+      {
+        id: 'fieldcampaigns',
+        name: 'Field Campaigns',
+        tagline: 'Targeted compliance campaigns by store, region, or risk',
+        category: 'Mobile Execution',
+        icon: Network,
+        accent: '#38D98A',
+        audiences: ['Executive', 'Retail', 'Compliance', 'Operations', 'Field Teams'],
+        summary: 'Launch rapid FieldOps campaigns for seasonal checks, product recalls, safety notices, branch readiness, promotion compliance, licence evidence, and urgent control confirmations.',
+        outcomes: ['Reach every store quickly', 'Track live completion by region', 'Escalate non-response', 'Collect comparable evidence at scale'],
+        workflows: ['Choose campaign objective', 'Select stores, roles, or vendors', 'Send checklist by app, QR, or email', 'Monitor live submissions and exceptions'],
+        aiCapabilities: ['Campaign checklist drafting', 'Store targeting suggestions', 'Non-response escalation summaries', 'Executive completion narrative'],
+        kpis: ['Campaign completion', 'Stores pending', 'Exceptions found', 'Evidence submitted', 'Escalations open'],
+        integrations: ['FieldOps', 'Notifications', 'Evidence Repository', 'RetailCompliance Command'],
+        clientValue: 'Lets retail compliance teams move from slow audit cycles to rapid, network-wide assurance.',
       },
       {
         id: 'policyattestation',
@@ -655,6 +719,22 @@ const solutions: Solution[] = [
         clientValue: 'Moves marine inspection work from paper and email into traceable, operationally useful data.',
       },
       {
+        id: 'fieldops',
+        name: 'FieldOps',
+        tagline: 'Mobile marine work execution',
+        category: 'Mobile Execution',
+        icon: ClipboardCheck,
+        accent: '#E11D2E',
+        audiences: ['Marine', 'Field Teams', 'Operations', 'Compliance'],
+        summary: 'A mobile execution layer for dock walks, vessel checks, marina rounds, environmental readings, contractor tasks, and QR-based field submissions.',
+        outcomes: ['Standardize mobile marine fieldwork', 'Capture evidence at the point of work', 'Distribute surveys by link or QR', 'Turn failed checks into service actions'],
+        workflows: ['Select marine checklist', 'Capture readings, photos, GPS, and notes', 'Submit live field result', 'Route exceptions to service or compliance'],
+        aiCapabilities: ['Marine checklist generation', 'Technical check guidance', 'Evidence requirement prompts', 'Exception summaries'],
+        kpis: ['Mobile submissions', 'Rounds completed', 'Failed checks', 'Evidence files', 'Exceptions routed'],
+        integrations: ['MarineInspect', 'MarineServiceDesk', 'MarineEvidence', 'Notifications'],
+        clientValue: 'Connects marine field activity directly to operations, compliance, and proof.',
+      },
+      {
         id: 'marinesafety',
         name: 'MarineSafety',
         tagline: 'Safety checks, incidents, and corrective actions',
@@ -804,6 +884,22 @@ const solutions: Solution[] = [
         clientValue: 'Makes safety fieldwork easier to execute and stronger as compliance evidence.',
       },
       {
+        id: 'fieldops',
+        name: 'FieldOps',
+        tagline: 'Mobile HSE inspections and survey execution',
+        category: 'Mobile Execution',
+        icon: ClipboardCheck,
+        accent: '#E11D2E',
+        audiences: ['HSE', 'Field Teams', 'Operations', 'Contractors'],
+        summary: 'A mobile layer for toolbox checks, site walks, permit confirmations, contractor inspections, incident evidence, and QR-based safety surveys.',
+        outcomes: ['Capture HSE evidence at source', 'Guide inspectors through technical checks', 'Distribute safety surveys quickly', 'Feed live submissions into assurance views'],
+        workflows: ['Generate or choose HSE checklist', 'Assign to site, contractor, or role', 'Capture answers, photos, GPS, and signatures', 'Escalate failed safety items'],
+        aiCapabilities: ['HSE checklist generation', 'Inspector copilot guidance', 'Evidence prompts', 'Failed-item action drafting'],
+        kpis: ['Mobile HSE submissions', 'Failed safety checks', 'Evidence completeness', 'Supervisor review cycle'],
+        integrations: ['SafetyWalk', 'IncidentOS', 'Permit to Work', 'Evidence Repository'],
+        clientValue: 'Makes safety data live, structured, and immediately actionable for HSE teams.',
+      },
+      {
         id: 'incidentos',
         name: 'IncidentOS',
         tagline: 'Safety incident and observation management',
@@ -941,6 +1037,123 @@ const solutions: Solution[] = [
     ],
     ctas: ['Book a walkthrough', 'Ask the AI advisor', 'Explore OSH workflows', 'Discuss this solution'],
   },
+  {
+    slug: 'assets',
+    name: '4C360 Assets',
+    label: 'Asset Lifecycle & Reliability',
+    headline: 'One asset command layer for registers, condition, maintenance, compliance, and evidence.',
+    subheadline: 'Connect asset registers, locations, maintenance plans, inspections, condition data, warranties, vendors, evidence, and AI-assisted lifecycle decisions in one operating model.',
+    audience: 'Asset owners, FM teams, property operators, compliance teams, and service providers',
+    accent: '#00D084',
+    icon: Network,
+    stats: [['360', 'Asset visibility'], ['PPM', 'Lifecycle planning'], ['AI', 'Condition and risk guidance'], ['Evidence', 'Records aligned']],
+    modules: [
+      {
+        id: 'assetcommand',
+        name: 'AssetCommand',
+        tagline: 'Portfolio asset intelligence centre',
+        category: 'Command Centre',
+        icon: BarChart3,
+        accent: '#00D084',
+        audiences: ['Executive', 'Operations', 'Property Management'],
+        summary: 'A live command view for asset health, criticality, lifecycle status, maintenance exposure, compliance gaps, and evidence completeness across properties and portfolios.',
+        outcomes: ['See asset risk across the portfolio', 'Prioritize high-criticality equipment and sites', 'Connect lifecycle decisions to evidence', 'Give leadership a clear asset performance view'],
+        workflows: ['Review portfolio asset pulse', 'Drill into site or asset class risk', 'Open overdue work or evidence gaps', 'Generate leadership summary'],
+        aiCapabilities: ['Asset risk narratives', 'Lifecycle recommendation summaries', 'Criticality hotspot detection', 'Next-best-action guidance'],
+        kpis: ['Asset health', 'Critical assets', 'PPM exposure', 'Open defects', 'Evidence completeness'],
+        integrations: ['Asset register', 'FieldOps', 'ServiceDesk', 'Evidence repository', 'VendorIQ'],
+        clientValue: 'Turns asset management from static registers into a live decision system for reliability, risk, and investment planning.',
+      },
+      {
+        id: 'assetregister',
+        name: 'Asset Register',
+        tagline: 'Structured asset hierarchy and records',
+        category: 'Asset Data',
+        icon: Network,
+        accent: '#2E7FFF',
+        audiences: ['Operations', 'Property Management', 'Compliance'],
+        summary: 'A governed asset register for sites, zones, systems, equipment, components, QR codes, documents, ownership, and service history.',
+        outcomes: ['Know what assets exist and where they are', 'Standardize asset classes and criticality', 'Link records to documents and evidence', 'Create a trusted data foundation for operations'],
+        workflows: ['Create or import asset records', 'Map assets to location and system hierarchy', 'Assign ownership and criticality', 'Attach manuals, certificates, and QR codes'],
+        aiCapabilities: ['Duplicate asset detection', 'Classification suggestions', 'Missing-field prompts', 'Record quality summaries'],
+        kpis: ['Registered assets', 'Criticality coverage', 'Missing data', 'QR-linked assets'],
+        integrations: ['FacilityCore', 'FieldOps', 'Document repository', 'GIS', 'ERP/finance'],
+        clientValue: 'Creates the trusted asset foundation needed for maintenance, compliance, service delivery, and capital planning.',
+      },
+      {
+        id: 'reliabilityplanning',
+        name: 'Reliability Planning',
+        tagline: 'PPM, lifecycle, and failure prevention',
+        category: 'Maintenance Strategy',
+        icon: Wrench,
+        accent: '#C8A020',
+        audiences: ['Executive', 'Operations', 'Field Teams'],
+        summary: 'Plan preventive maintenance, lifecycle renewals, condition monitoring, and risk-based interventions around asset class, criticality, age, and service history.',
+        outcomes: ['Reduce reactive maintenance exposure', 'Align PPM frequency with asset risk', 'Forecast renewal needs earlier', 'Improve uptime for critical systems'],
+        workflows: ['Review asset condition and history', 'Set PPM plan and frequency', 'Track overdue preventive work', 'Prepare renewal or remediation recommendation'],
+        aiCapabilities: ['Failure pattern detection', 'Maintenance frequency suggestions', 'Renewal risk summaries', 'Cost and downtime narrative support'],
+        kpis: ['PPM compliance', 'Reactive work ratio', 'MTTR', 'Renewal forecast', 'Downtime risk'],
+        integrations: ['ServiceDesk', 'FacilityCore', 'VendorIQ', 'IoT/BMS', 'Finance planning'],
+        clientValue: 'Helps teams move from reactive repairs to risk-aware reliability and lifecycle planning.',
+      },
+      {
+        id: 'conditioninspections',
+        name: 'Condition Inspections',
+        tagline: 'Mobile asset checks and condition evidence',
+        category: 'Field Execution',
+        icon: ClipboardCheck,
+        accent: '#E11D2E',
+        audiences: ['Operations', 'Field Teams', 'Compliance', 'Contractors'],
+        summary: 'Mobile condition surveys, statutory checks, readings, photos, QR scans, signatures, and follow-up actions for asset-heavy environments.',
+        outcomes: ['Capture asset condition at source', 'Standardize technical inspections', 'Turn failed checks into action', 'Create better before-and-after evidence'],
+        workflows: ['Scan asset QR code', 'Complete guided checklist and readings', 'Attach photos, notes, and signature', 'Create defect, work order, or corrective action'],
+        aiCapabilities: ['Checklist generation by asset class', 'Photo and text issue classification', 'Evidence requirement prompts', 'Failed-item action drafting'],
+        kpis: ['Inspections completed', 'Failed checks', 'Evidence files', 'Actions created', 'Supervisor review cycle'],
+        integrations: ['FieldOps', 'ServiceDesk', 'Asset register', 'Evidence repository'],
+        clientValue: 'Makes asset condition visible, structured, and immediately actionable for operations and compliance teams.',
+      },
+      {
+        id: 'assetcompliance',
+        name: 'Asset Compliance',
+        tagline: 'Certificates, obligations, and assurance',
+        category: 'Compliance and Assurance',
+        icon: ShieldCheck,
+        accent: '#A855F7',
+        audiences: ['Compliance', 'Executive', 'Operations'],
+        summary: 'Track statutory inspections, certificates, warranties, service obligations, control checks, corrective actions, and audit readiness by asset and location.',
+        outcomes: ['Reduce expired certificate exposure', 'Link obligations to assets and owners', 'Prepare audit packs faster', 'Prioritize high-risk compliance gaps'],
+        workflows: ['Map obligation to asset class', 'Track certificate and inspection status', 'Open overdue exception', 'Prepare evidence pack'],
+        aiCapabilities: ['Evidence gap detection', 'Readiness score explanations', 'Compliance risk summaries', 'Corrective action suggestions'],
+        kpis: ['Audit readiness', 'Expired certificates', 'Open actions', 'Control coverage'],
+        integrations: ['Obligations register', 'FieldOps', 'Evidence repository', 'ServiceDesk'],
+        clientValue: 'Connects asset compliance activity to proof, ownership, and the operational teams who can close the gaps.',
+      },
+      {
+        id: 'assetevidence',
+        name: 'Asset Evidence',
+        tagline: 'Documents, service proof, and operating history',
+        category: 'Evidence & Records',
+        icon: ClipboardList,
+        accent: '#00C6FF',
+        audiences: ['Operations', 'Compliance', 'Property Management'],
+        summary: 'A searchable evidence layer for manuals, warranties, inspection photos, service reports, certificates, readings, approvals, and close-out proof.',
+        outcomes: ['Reduce evidence hunting', 'Protect asset history', 'Support audits and claims', 'Connect proof to work, vendors, and obligations'],
+        workflows: ['Capture proof during work or inspection', 'Link evidence to asset, ticket, or obligation', 'Review completeness and expiry', 'Generate asset history pack'],
+        aiCapabilities: ['Document classification', 'Missing proof detection', 'Asset history summaries', 'Audit-pack recommendations'],
+        kpis: ['Evidence completeness', 'Expired records', 'Linked work orders', 'Audit pack readiness'],
+        integrations: ['FieldOps', 'ServiceDesk', 'Asset register', 'VendorIQ'],
+        clientValue: 'Makes asset performance and compliance provable, not just reported.',
+      },
+    ],
+    organizationValue: [
+      ['Asset owners', 'Portfolio asset health, risk, renewal needs, and evidence readiness in one view.'],
+      ['Operations teams', 'Clear asset records, maintenance plans, inspections, work orders, and follow-up actions.'],
+      ['Field teams', 'QR-based asset checks, guided inspections, readings, photos, and close-out proof.'],
+      ['Compliance teams', 'Certificates, obligations, statutory checks, and audit evidence connected to each asset.'],
+      ['Executives', 'Better capital planning, risk prioritization, and AI-supported asset lifecycle narratives.'],
+    ],
+    ctas: ['Book a walkthrough', 'Ask the AI advisor', 'Explore asset workflows', 'Discuss this solution'],
+  },
 ];
 
 function getBasePath() {
@@ -962,6 +1175,35 @@ function routeTo(slug?: SolutionSlug) {
   const nextPath = slug ? `${basePath}/${slug}` : basePath;
   window.history.pushState({}, '', nextPath);
   window.dispatchEvent(new PopStateEvent('popstate'));
+}
+
+const solutionNavigationAliases: Record<SolutionSlug, string[]> = {
+  properties: ['properties', 'property', 'real estate', 'development', 'developer', 'residents', 'project command', 'projectcommand'],
+  fm: ['fm', 'facilities', 'facility', 'facility management', 'maintenance', 'cafm', 'work orders', 'asset maintenance'],
+  marine: ['marine', 'maritime', 'port', 'ports', 'fleet', 'vessel', 'vessels', 'marina'],
+  osh: ['osh', 'hse', 'safety', 'health and safety', 'occupational safety', 'incident safety', 'permits'],
+  'retail-compliance': ['retail', 'retail compliance', 'store compliance', 'stores', 'branches', 'branch compliance', 'bank compliance'],
+  assets: ['assets', 'asset', 'asset management', 'asset lifecycle', 'asset register', 'asset reliability', 'condition inspections'],
+};
+
+function findSolutionIntent(value?: string): SolutionSlug | null {
+  if (!value) return null;
+  const input = value.toLowerCase().replace(/[-_]/g, ' ').trim();
+  const direct = solutions.find(solution => solution.slug === value || solution.name.toLowerCase() === input);
+  if (direct) return direct.slug;
+
+  for (const [slug, aliases] of Object.entries(solutionNavigationAliases) as Array<[SolutionSlug, string[]]>) {
+    if (aliases.some(alias => input.includes(alias))) return slug;
+  }
+
+  return null;
+}
+
+function navigateToSolutionIntent(value?: string) {
+  const slug = findSolutionIntent(value);
+  if (!slug) return null;
+  routeTo(slug);
+  return solutions.find(solution => solution.slug === slug) ?? null;
 }
 
 function MetricPill({ children }: { children: React.ReactNode }) {
@@ -988,7 +1230,27 @@ function SolutionAgentWidget({ solution }: { solution?: Solution }) {
   const [voiceActive, setVoiceActive] = useState(false);
   const [status, setStatus] = useState<'idle' | 'connecting' | 'listening' | 'speaking' | 'error'>('idle');
   const conversationRef = useRef<{ endSession(): Promise<void> } | null>(null);
+  const lastAutoNavigationRef = useRef('');
   const agentAvailable = Boolean(SOLUTIONS_AGENT_ID);
+
+  const openSolutionFromAdvisor = (value?: string) => {
+    const nextSolution = navigateToSolutionIntent(value);
+    if (!nextSolution) return null;
+    setOpen(true);
+    return nextSolution;
+  };
+
+  const maybeNavigateFromMessage = (message: string, source: string) => {
+    if (source !== 'user') return;
+    const normalized = message.toLowerCase();
+    const looksLikeNavigation =
+      /\b(open|show|take me|go to|navigate|switch|explore|see|view)\b/.test(normalized) ||
+      /\b(fm|osh|marine|properties|property|retail|compliance|assets|asset)\b/.test(normalized);
+    if (!looksLikeNavigation || normalized === lastAutoNavigationRef.current) return;
+
+    const nextSolution = openSolutionFromAdvisor(normalized);
+    if (nextSolution) lastAutoNavigationRef.current = normalized;
+  };
 
   const stopVoice = async () => {
     if (conversationRef.current) {
@@ -1013,6 +1275,25 @@ function SolutionAgentWidget({ solution }: { solution?: Solution }) {
       conversationRef.current = await Conversation.startSession({
         agentId: SOLUTIONS_AGENT_ID!,
         connectionType: 'websocket',
+        dynamicVariables: {
+          current_solution: solution?.name ?? '4C360 solutions hub',
+          available_solutions: solutions.map(item => `${item.name} (${item.slug})`).join(', '),
+          navigation_instruction:
+            'When the user asks to open, show, explore, or switch to a solution, call navigate_to_solution with one of: properties, fm, marine, osh, retail-compliance, assets.',
+        },
+        clientTools: {
+          navigate_to_solution: ({ solution: requestedSolution, slug }: { solution?: string; slug?: string }) => {
+            const nextSolution = openSolutionFromAdvisor(requestedSolution ?? slug);
+            return nextSolution
+              ? `Opened ${nextSolution.name}.`
+              : 'I could not match that to a 4C360 solution. Available options are Properties, FM, Marine, OSH, Retail Compliance, and Assets.';
+          },
+          show_solutions_hub: () => {
+            routeTo();
+            setOpen(true);
+            return 'Opened the 4C360 solutions hub.';
+          },
+        },
         onConnect: () => setStatus('listening'),
         onDisconnect: () => {
           conversationRef.current = null;
@@ -1023,6 +1304,9 @@ function SolutionAgentWidget({ solution }: { solution?: Solution }) {
           conversationRef.current = null;
           setVoiceActive(false);
           setStatus('error');
+        },
+        onMessage: ({ message, source }: { message: string; source: string }) => {
+          maybeNavigateFromMessage(message, source);
         },
         onModeChange: (mode: { mode: 'speaking' | 'listening' }) => setStatus(mode.mode),
       });
@@ -1075,18 +1359,19 @@ function SolutionAgentWidget({ solution }: { solution?: Solution }) {
                   !agentAvailable
                     ? 'cursor-not-allowed border-white/10 bg-white/5 text-white/35'
                     : voiceActive
-                    ? 'border-[#E11D2E]/50 bg-[#E11D2E]/20 text-[#FFB4BC]'
+                    ? 'border-[#E11D2E]/50 bg-[#E11D2E]/20 text-[#FFB4BC] hover:bg-[#E11D2E]/30'
                     : 'border-[#2E7FFF]/35 bg-[#2E7FFF]/12 text-[#B8C7DB] hover:text-white'
                 }`}
-                aria-label={voiceActive ? 'Stop voice advisor' : 'Start voice advisor'}
+                aria-label={voiceActive ? 'End voice advisor session' : 'Start voice advisor'}
+                title={voiceActive ? 'End voice session' : 'Start voice advisor'}
               >
-                {voiceActive ? <MicOff size={18} /> : <Mic size={18} />}
+                {voiceActive ? <PhoneOff size={18} /> : <Mic size={18} />}
               </button>
             </div>
             <div className="mt-3 rounded-xl bg-black/20 px-3 py-2 text-[12px] font-semibold text-[#B8C7DB]">
               {status === 'connecting' && 'Connecting to the solutions advisor...'}
               {status === 'listening' && 'Listening now. Ask your question.'}
-              {status === 'speaking' && 'Advisor is responding...'}
+              {status === 'speaking' && 'Advisor is responding. You can speak again when it returns to listening.'}
               {status === 'error' && 'Voice connection failed. Check the dedicated agent ID and browser microphone permissions.'}
               {status === 'idle' && (agentAvailable ? 'Click the microphone to start.' : 'Agent ID missing.')}
             </div>
@@ -1178,7 +1463,6 @@ function SolutionsLanding() {
           </div>
         </section>
       </main>
-      <SolutionAgentWidget />
     </div>
   );
 }
@@ -1467,7 +1751,6 @@ function SolutionBrochure({ solution }: { solution: Solution }) {
           </div>
         </footer>
       </main>
-      <SolutionAgentWidget solution={solution} />
     </div>
   );
 }
@@ -1484,8 +1767,18 @@ export function ModuleBrochure() {
   const solution = slug ? solutions.find(item => item.slug === slug) : undefined;
 
   if (!solution) {
-    return <SolutionsLanding />;
+    return (
+      <>
+        <SolutionsLanding />
+        <SolutionAgentWidget />
+      </>
+    );
   }
 
-  return <SolutionBrochure solution={solution} />;
+  return (
+    <>
+      <SolutionBrochure solution={solution} />
+      <SolutionAgentWidget solution={solution} />
+    </>
+  );
 }
