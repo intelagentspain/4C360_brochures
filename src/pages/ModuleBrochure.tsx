@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 
 type Audience = 'Executive' | 'Operations' | 'Property Management' | 'Field Teams' | 'Residents' | 'Compliance' | 'HSE' | 'Marine' | 'Contractors' | 'Retail';
-type SolutionSlug = 'properties' | 'fm' | 'marine' | 'osh' | 'retail-compliance';
+type SolutionSlug = 'properties' | 'fm' | 'marine' | 'osh' | 'retail-compliance' | 'assets';
 
 interface SolutionModule {
   id: string;
@@ -1037,6 +1037,123 @@ const solutions: Solution[] = [
     ],
     ctas: ['Book a walkthrough', 'Ask the AI advisor', 'Explore OSH workflows', 'Discuss this solution'],
   },
+  {
+    slug: 'assets',
+    name: '4C360 Assets',
+    label: 'Asset Lifecycle & Reliability',
+    headline: 'One asset command layer for registers, condition, maintenance, compliance, and evidence.',
+    subheadline: 'Connect asset registers, locations, maintenance plans, inspections, condition data, warranties, vendors, evidence, and AI-assisted lifecycle decisions in one operating model.',
+    audience: 'Asset owners, FM teams, property operators, compliance teams, and service providers',
+    accent: '#00D084',
+    icon: Network,
+    stats: [['360', 'Asset visibility'], ['PPM', 'Lifecycle planning'], ['AI', 'Condition and risk guidance'], ['Evidence', 'Records aligned']],
+    modules: [
+      {
+        id: 'assetcommand',
+        name: 'AssetCommand',
+        tagline: 'Portfolio asset intelligence centre',
+        category: 'Command Centre',
+        icon: BarChart3,
+        accent: '#00D084',
+        audiences: ['Executive', 'Operations', 'Property Management'],
+        summary: 'A live command view for asset health, criticality, lifecycle status, maintenance exposure, compliance gaps, and evidence completeness across properties and portfolios.',
+        outcomes: ['See asset risk across the portfolio', 'Prioritize high-criticality equipment and sites', 'Connect lifecycle decisions to evidence', 'Give leadership a clear asset performance view'],
+        workflows: ['Review portfolio asset pulse', 'Drill into site or asset class risk', 'Open overdue work or evidence gaps', 'Generate leadership summary'],
+        aiCapabilities: ['Asset risk narratives', 'Lifecycle recommendation summaries', 'Criticality hotspot detection', 'Next-best-action guidance'],
+        kpis: ['Asset health', 'Critical assets', 'PPM exposure', 'Open defects', 'Evidence completeness'],
+        integrations: ['Asset register', 'FieldOps', 'ServiceDesk', 'Evidence repository', 'VendorIQ'],
+        clientValue: 'Turns asset management from static registers into a live decision system for reliability, risk, and investment planning.',
+      },
+      {
+        id: 'assetregister',
+        name: 'Asset Register',
+        tagline: 'Structured asset hierarchy and records',
+        category: 'Asset Data',
+        icon: Network,
+        accent: '#2E7FFF',
+        audiences: ['Operations', 'Property Management', 'Compliance'],
+        summary: 'A governed asset register for sites, zones, systems, equipment, components, QR codes, documents, ownership, and service history.',
+        outcomes: ['Know what assets exist and where they are', 'Standardize asset classes and criticality', 'Link records to documents and evidence', 'Create a trusted data foundation for operations'],
+        workflows: ['Create or import asset records', 'Map assets to location and system hierarchy', 'Assign ownership and criticality', 'Attach manuals, certificates, and QR codes'],
+        aiCapabilities: ['Duplicate asset detection', 'Classification suggestions', 'Missing-field prompts', 'Record quality summaries'],
+        kpis: ['Registered assets', 'Criticality coverage', 'Missing data', 'QR-linked assets'],
+        integrations: ['FacilityCore', 'FieldOps', 'Document repository', 'GIS', 'ERP/finance'],
+        clientValue: 'Creates the trusted asset foundation needed for maintenance, compliance, service delivery, and capital planning.',
+      },
+      {
+        id: 'reliabilityplanning',
+        name: 'Reliability Planning',
+        tagline: 'PPM, lifecycle, and failure prevention',
+        category: 'Maintenance Strategy',
+        icon: Wrench,
+        accent: '#C8A020',
+        audiences: ['Executive', 'Operations', 'Field Teams'],
+        summary: 'Plan preventive maintenance, lifecycle renewals, condition monitoring, and risk-based interventions around asset class, criticality, age, and service history.',
+        outcomes: ['Reduce reactive maintenance exposure', 'Align PPM frequency with asset risk', 'Forecast renewal needs earlier', 'Improve uptime for critical systems'],
+        workflows: ['Review asset condition and history', 'Set PPM plan and frequency', 'Track overdue preventive work', 'Prepare renewal or remediation recommendation'],
+        aiCapabilities: ['Failure pattern detection', 'Maintenance frequency suggestions', 'Renewal risk summaries', 'Cost and downtime narrative support'],
+        kpis: ['PPM compliance', 'Reactive work ratio', 'MTTR', 'Renewal forecast', 'Downtime risk'],
+        integrations: ['ServiceDesk', 'FacilityCore', 'VendorIQ', 'IoT/BMS', 'Finance planning'],
+        clientValue: 'Helps teams move from reactive repairs to risk-aware reliability and lifecycle planning.',
+      },
+      {
+        id: 'conditioninspections',
+        name: 'Condition Inspections',
+        tagline: 'Mobile asset checks and condition evidence',
+        category: 'Field Execution',
+        icon: ClipboardCheck,
+        accent: '#E11D2E',
+        audiences: ['Operations', 'Field Teams', 'Compliance', 'Contractors'],
+        summary: 'Mobile condition surveys, statutory checks, readings, photos, QR scans, signatures, and follow-up actions for asset-heavy environments.',
+        outcomes: ['Capture asset condition at source', 'Standardize technical inspections', 'Turn failed checks into action', 'Create better before-and-after evidence'],
+        workflows: ['Scan asset QR code', 'Complete guided checklist and readings', 'Attach photos, notes, and signature', 'Create defect, work order, or corrective action'],
+        aiCapabilities: ['Checklist generation by asset class', 'Photo and text issue classification', 'Evidence requirement prompts', 'Failed-item action drafting'],
+        kpis: ['Inspections completed', 'Failed checks', 'Evidence files', 'Actions created', 'Supervisor review cycle'],
+        integrations: ['FieldOps', 'ServiceDesk', 'Asset register', 'Evidence repository'],
+        clientValue: 'Makes asset condition visible, structured, and immediately actionable for operations and compliance teams.',
+      },
+      {
+        id: 'assetcompliance',
+        name: 'Asset Compliance',
+        tagline: 'Certificates, obligations, and assurance',
+        category: 'Compliance and Assurance',
+        icon: ShieldCheck,
+        accent: '#A855F7',
+        audiences: ['Compliance', 'Executive', 'Operations'],
+        summary: 'Track statutory inspections, certificates, warranties, service obligations, control checks, corrective actions, and audit readiness by asset and location.',
+        outcomes: ['Reduce expired certificate exposure', 'Link obligations to assets and owners', 'Prepare audit packs faster', 'Prioritize high-risk compliance gaps'],
+        workflows: ['Map obligation to asset class', 'Track certificate and inspection status', 'Open overdue exception', 'Prepare evidence pack'],
+        aiCapabilities: ['Evidence gap detection', 'Readiness score explanations', 'Compliance risk summaries', 'Corrective action suggestions'],
+        kpis: ['Audit readiness', 'Expired certificates', 'Open actions', 'Control coverage'],
+        integrations: ['Obligations register', 'FieldOps', 'Evidence repository', 'ServiceDesk'],
+        clientValue: 'Connects asset compliance activity to proof, ownership, and the operational teams who can close the gaps.',
+      },
+      {
+        id: 'assetevidence',
+        name: 'Asset Evidence',
+        tagline: 'Documents, service proof, and operating history',
+        category: 'Evidence & Records',
+        icon: ClipboardList,
+        accent: '#00C6FF',
+        audiences: ['Operations', 'Compliance', 'Property Management'],
+        summary: 'A searchable evidence layer for manuals, warranties, inspection photos, service reports, certificates, readings, approvals, and close-out proof.',
+        outcomes: ['Reduce evidence hunting', 'Protect asset history', 'Support audits and claims', 'Connect proof to work, vendors, and obligations'],
+        workflows: ['Capture proof during work or inspection', 'Link evidence to asset, ticket, or obligation', 'Review completeness and expiry', 'Generate asset history pack'],
+        aiCapabilities: ['Document classification', 'Missing proof detection', 'Asset history summaries', 'Audit-pack recommendations'],
+        kpis: ['Evidence completeness', 'Expired records', 'Linked work orders', 'Audit pack readiness'],
+        integrations: ['FieldOps', 'ServiceDesk', 'Asset register', 'VendorIQ'],
+        clientValue: 'Makes asset performance and compliance provable, not just reported.',
+      },
+    ],
+    organizationValue: [
+      ['Asset owners', 'Portfolio asset health, risk, renewal needs, and evidence readiness in one view.'],
+      ['Operations teams', 'Clear asset records, maintenance plans, inspections, work orders, and follow-up actions.'],
+      ['Field teams', 'QR-based asset checks, guided inspections, readings, photos, and close-out proof.'],
+      ['Compliance teams', 'Certificates, obligations, statutory checks, and audit evidence connected to each asset.'],
+      ['Executives', 'Better capital planning, risk prioritization, and AI-supported asset lifecycle narratives.'],
+    ],
+    ctas: ['Book a walkthrough', 'Ask the AI advisor', 'Explore asset workflows', 'Discuss this solution'],
+  },
 ];
 
 function getBasePath() {
@@ -1066,6 +1183,7 @@ const solutionNavigationAliases: Record<SolutionSlug, string[]> = {
   marine: ['marine', 'maritime', 'port', 'ports', 'fleet', 'vessel', 'vessels', 'marina'],
   osh: ['osh', 'hse', 'safety', 'health and safety', 'occupational safety', 'incident safety', 'permits'],
   'retail-compliance': ['retail', 'retail compliance', 'store compliance', 'stores', 'branches', 'branch compliance', 'bank compliance'],
+  assets: ['assets', 'asset', 'asset management', 'asset lifecycle', 'asset register', 'asset reliability', 'condition inspections'],
 };
 
 function findSolutionIntent(value?: string): SolutionSlug | null {
@@ -1127,7 +1245,7 @@ function SolutionAgentWidget({ solution }: { solution?: Solution }) {
     const normalized = message.toLowerCase();
     const looksLikeNavigation =
       /\b(open|show|take me|go to|navigate|switch|explore|see|view)\b/.test(normalized) ||
-      /\b(fm|osh|marine|properties|property|retail|compliance)\b/.test(normalized);
+      /\b(fm|osh|marine|properties|property|retail|compliance|assets|asset)\b/.test(normalized);
     if (!looksLikeNavigation || normalized === lastAutoNavigationRef.current) return;
 
     const nextSolution = openSolutionFromAdvisor(normalized);
@@ -1161,14 +1279,14 @@ function SolutionAgentWidget({ solution }: { solution?: Solution }) {
           current_solution: solution?.name ?? '4C360 solutions hub',
           available_solutions: solutions.map(item => `${item.name} (${item.slug})`).join(', '),
           navigation_instruction:
-            'When the user asks to open, show, explore, or switch to a solution, call navigate_to_solution with one of: properties, fm, marine, osh, retail-compliance.',
+            'When the user asks to open, show, explore, or switch to a solution, call navigate_to_solution with one of: properties, fm, marine, osh, retail-compliance, assets.',
         },
         clientTools: {
           navigate_to_solution: ({ solution: requestedSolution, slug }: { solution?: string; slug?: string }) => {
             const nextSolution = openSolutionFromAdvisor(requestedSolution ?? slug);
             return nextSolution
               ? `Opened ${nextSolution.name}.`
-              : 'I could not match that to a 4C360 solution. Available options are Properties, FM, Marine, OSH, and Retail Compliance.';
+              : 'I could not match that to a 4C360 solution. Available options are Properties, FM, Marine, OSH, Retail Compliance, and Assets.';
           },
           show_solutions_hub: () => {
             routeTo();

@@ -11,9 +11,14 @@ Standalone public microsite for interactive 4C360 solution brochures.
 - `/4c360/marine`
 - `/4c360/osh`
 - `/4c360/retail-compliance`
+- `/4c360/assets`
 - `/brochure`
 - `/brochure/properties`
+- `/brochure/fm`
+- `/brochure/marine`
+- `/brochure/osh`
 - `/brochure/retail-compliance`
+- `/brochure/assets`
 
 ## Local Run
 
