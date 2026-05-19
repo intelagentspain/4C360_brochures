@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 
 type Audience = 'Executive' | 'Operations' | 'Property Management' | 'Field Teams' | 'Residents' | 'Compliance' | 'HSE' | 'Marine' | 'Contractors' | 'Retail';
-type SolutionSlug = 'properties' | 'fm' | 'marine' | 'osh' | 'retail-compliance' | 'assets';
+type SolutionSlug = 'properties' | 'fm' | 'marine' | 'osh' | 'retail-compliance' | 'assets' | 'workforce';
 
 interface SolutionModule {
   id: string;
@@ -1154,6 +1154,123 @@ const solutions: Solution[] = [
     ],
     ctas: ['Book a walkthrough', 'Ask the AI advisor', 'Explore asset workflows', 'Discuss this solution'],
   },
+  {
+    slug: 'workforce',
+    name: '4C360 Workforce',
+    label: 'Workforce Operations & Productivity',
+    headline: 'One workforce command layer for teams, tasks, skills, shifts, safety, and performance.',
+    subheadline: 'Connect workforce planning, time capture, mobile tasks, field teams, contractors, competency, safety checks, evidence, and AI-assisted productivity decisions in one operating model.',
+    audience: 'Operations leaders, workforce planners, field supervisors, service providers, contractors, and executive teams',
+    accent: '#FACC15',
+    icon: Users,
+    stats: [['Teams', 'Live workforce visibility'], ['Shifts', 'Planning and attendance'], ['AI', 'Productivity guidance'], ['Evidence', 'Work proof aligned']],
+    modules: [
+      {
+        id: 'workforcecommand',
+        name: 'WorkforceCommand',
+        tagline: 'Live workforce control centre',
+        category: 'Command Centre',
+        icon: BarChart3,
+        accent: '#FACC15',
+        audiences: ['Executive', 'Operations', 'Field Teams'],
+        summary: 'A live command view for staffing coverage, attendance, task load, field activity, productivity risk, contractor performance, and workforce evidence across sites and portfolios.',
+        outcomes: ['See team coverage and workload in real time', 'Prioritize staffing gaps and high-risk sites', 'Connect workforce performance to service outcomes', 'Give leadership a clear operating picture'],
+        workflows: ['Review workforce pulse', 'Drill into team, site, or shift status', 'Open overdue tasks or attendance gaps', 'Generate leadership summary'],
+        aiCapabilities: ['Workload and coverage narratives', 'Productivity risk explanations', 'Hotspot detection', 'Next-best-action guidance'],
+        kpis: ['Coverage', 'Attendance', 'Open tasks', 'Overdue work', 'Productivity risk'],
+        integrations: ['FieldOps', 'ServiceDesk', 'Shift planning', 'Evidence repository', 'VendorIQ'],
+        clientValue: 'Turns workforce management from static rosters into a live operating system for coverage, productivity, and accountability.',
+      },
+      {
+        id: 'shiftplanning',
+        name: 'Shift Planning',
+        tagline: 'Rosters, coverage, and workforce demand',
+        category: 'Planning',
+        icon: ClipboardList,
+        accent: '#2E7FFF',
+        audiences: ['Operations', 'Field Teams', 'Executive'],
+        summary: 'Plan shifts, routes, coverage levels, site assignments, standby teams, and workforce demand around service commitments, risk, skills, and availability.',
+        outcomes: ['Plan coverage by site and service line', 'Reduce understaffed shifts and missed work', 'Match skills to task demand', 'Improve visibility before work starts'],
+        workflows: ['Review demand by site and date', 'Assign teams and roles', 'Check coverage and skill gaps', 'Publish shift plan'],
+        aiCapabilities: ['Coverage gap detection', 'Skill match suggestions', 'Demand forecast summaries', 'Roster risk warnings'],
+        kpis: ['Planned coverage', 'Unfilled shifts', 'Skill gaps', 'Schedule changes'],
+        integrations: ['HR data', 'ServiceDesk demand', 'FieldOps', 'Notifications'],
+        clientValue: 'Helps operations teams plan the right people, skills, and coverage before service quality is exposed.',
+      },
+      {
+        id: 'timeattendance',
+        name: 'Time & Attendance',
+        tagline: 'Clock-in, location, and attendance assurance',
+        category: 'Attendance',
+        icon: CheckCircle2,
+        accent: '#00D084',
+        audiences: ['Operations', 'Field Teams', 'Contractors'],
+        summary: 'Capture attendance, site presence, shift exceptions, late arrivals, missed clock-ins, contractor attendance, and approval evidence with mobile-first workflows.',
+        outcomes: ['Know who is on site and when', 'Reduce manual attendance reconciliation', 'Flag late or missed attendance early', 'Support payroll and contract evidence'],
+        workflows: ['Clock in by mobile, QR, or supervisor check', 'Validate site or route presence', 'Review exceptions', 'Approve attendance record'],
+        aiCapabilities: ['Attendance anomaly detection', 'Exception summaries', 'Pattern explanations', 'Approval guidance'],
+        kpis: ['Attendance rate', 'Late arrivals', 'Missed clock-ins', 'Open exceptions'],
+        integrations: ['Shift planning', 'Payroll exports', 'FieldOps', 'Notifications'],
+        clientValue: 'Makes workforce presence visible and defensible without turning attendance into a manual admin burden.',
+      },
+      {
+        id: 'taskdispatch',
+        name: 'Task Dispatch',
+        tagline: 'Mobile work assignment and completion proof',
+        category: 'Execution',
+        icon: TicketCheck,
+        accent: '#00C6FF',
+        audiences: ['Operations', 'Field Teams', 'Property Management'],
+        summary: 'Assign mobile work, recurring routines, inspections, service tasks, escalations, and follow-ups to teams and contractors with clear evidence requirements.',
+        outcomes: ['Dispatch work to the right team faster', 'Track field progress live', 'Close work with stronger evidence', 'Reduce missed handoffs and duplicate effort'],
+        workflows: ['Create or receive task', 'Assign team, site, and priority', 'Capture completion evidence', 'Close, approve, or escalate'],
+        aiCapabilities: ['Assignment recommendations', 'Priority suggestions', 'Closure summary drafting', 'Duplicate task detection'],
+        kpis: ['Assigned tasks', 'Completed work', 'Overdue tasks', 'First-time completion'],
+        integrations: ['ServiceDesk', 'FieldOps', 'Assets', 'Evidence repository'],
+        clientValue: 'Connects workforce activity to accountable task execution and proof of completion.',
+      },
+      {
+        id: 'competencytraining',
+        name: 'Competency & Training',
+        tagline: 'Skills, certifications, and readiness',
+        category: 'People Readiness',
+        icon: ShieldCheck,
+        accent: '#A855F7',
+        audiences: ['Operations', 'HSE', 'Compliance', 'Contractors'],
+        summary: 'Track skills, certifications, inductions, toolbox talks, role readiness, training gaps, and contractor competency against the work people are assigned to perform.',
+        outcomes: ['Know who is qualified for each task', 'Reduce expired training exposure', 'Target training gaps by team and site', 'Support audits with clear evidence'],
+        workflows: ['Map roles to required competencies', 'Track certificate and induction status', 'Assign refreshers or toolbox talks', 'Block or flag unqualified work'],
+        aiCapabilities: ['Training gap summaries', 'Role-based competency suggestions', 'Expiry risk alerts', 'Toolbox talk drafting'],
+        kpis: ['Competency coverage', 'Expired certificates', 'Training overdue', 'Inductions completed'],
+        integrations: ['HSE workflows', 'Permit to Work', 'Document repository', 'Notifications'],
+        clientValue: 'Connects workforce readiness to the actual risks, tasks, and compliance expectations in the field.',
+      },
+      {
+        id: 'performanceinsights',
+        name: 'Performance Insights',
+        tagline: 'Productivity, quality, and workforce improvement',
+        category: 'Performance',
+        icon: Sparkles,
+        accent: '#E11D2E',
+        audiences: ['Executive', 'Operations', 'Field Teams'],
+        summary: 'Analyze productivity, workload, task quality, repeat issues, evidence completeness, team performance, and service outcomes across internal teams and contractors.',
+        outcomes: ['Understand productivity without spreadsheet reporting', 'Spot repeat quality issues early', 'Compare teams and contractors fairly', 'Focus coaching and improvement where it matters'],
+        workflows: ['Review team performance trends', 'Open site or service-line detail', 'Compare task quality and evidence', 'Prepare coaching or management summary'],
+        aiCapabilities: ['Performance narrative generation', 'Repeat issue detection', 'Coaching suggestions', 'Service impact explanations'],
+        kpis: ['Productivity trend', 'Quality score', 'Repeat work', 'Evidence completeness'],
+        integrations: ['Task Dispatch', 'FieldOps', 'ServiceDesk', 'VendorIQ'],
+        clientValue: 'Helps leaders improve workforce performance with context, evidence, and practical next actions.',
+      },
+    ],
+    organizationValue: [
+      ['Executives', 'A clear view of workforce capacity, productivity, risk, and service performance.'],
+      ['Operations leaders', 'Shift planning, task dispatch, attendance, exceptions, and performance in one place.'],
+      ['Supervisors', 'Live visibility of teams, work progress, evidence, and follow-up needs.'],
+      ['Field teams', 'Clear mobile tasks, schedules, expectations, and proof requirements.'],
+      ['Compliance and HSE', 'Competency, training, safety readiness, and workforce evidence connected to operations.'],
+    ],
+    ctas: ['Book a walkthrough', 'Ask the AI advisor', 'Explore workforce workflows', 'Discuss this solution'],
+  },
 ];
 
 function getBasePath() {
@@ -1184,6 +1301,7 @@ const solutionNavigationAliases: Record<SolutionSlug, string[]> = {
   osh: ['osh', 'hse', 'safety', 'health and safety', 'occupational safety', 'incident safety', 'permits'],
   'retail-compliance': ['retail', 'retail compliance', 'store compliance', 'stores', 'branches', 'branch compliance', 'bank compliance'],
   assets: ['assets', 'asset', 'asset management', 'asset lifecycle', 'asset register', 'asset reliability', 'condition inspections'],
+  workforce: ['workforce', 'workforce management', 'teams', 'field teams', 'staffing', 'shifts', 'attendance', 'productivity'],
 };
 
 function findSolutionIntent(value?: string): SolutionSlug | null {
@@ -1245,7 +1363,7 @@ function SolutionAgentWidget({ solution }: { solution?: Solution }) {
     const normalized = message.toLowerCase();
     const looksLikeNavigation =
       /\b(open|show|take me|go to|navigate|switch|explore|see|view)\b/.test(normalized) ||
-      /\b(fm|osh|marine|properties|property|retail|compliance|assets|asset)\b/.test(normalized);
+      /\b(fm|osh|marine|properties|property|retail|compliance|assets|asset|workforce|staffing|shifts|attendance)\b/.test(normalized);
     if (!looksLikeNavigation || normalized === lastAutoNavigationRef.current) return;
 
     const nextSolution = openSolutionFromAdvisor(normalized);
@@ -1279,14 +1397,14 @@ function SolutionAgentWidget({ solution }: { solution?: Solution }) {
           current_solution: solution?.name ?? '4C360 solutions hub',
           available_solutions: solutions.map(item => `${item.name} (${item.slug})`).join(', '),
           navigation_instruction:
-            'When the user asks to open, show, explore, or switch to a solution, call navigate_to_solution with one of: properties, fm, marine, osh, retail-compliance, assets.',
+            'When the user asks to open, show, explore, or switch to a solution, call navigate_to_solution with one of: properties, fm, marine, osh, retail-compliance, assets, workforce.',
         },
         clientTools: {
           navigate_to_solution: ({ solution: requestedSolution, slug }: { solution?: string; slug?: string }) => {
             const nextSolution = openSolutionFromAdvisor(requestedSolution ?? slug);
             return nextSolution
               ? `Opened ${nextSolution.name}.`
-              : 'I could not match that to a 4C360 solution. Available options are Properties, FM, Marine, OSH, Retail Compliance, and Assets.';
+              : 'I could not match that to a 4C360 solution. Available options are Properties, FM, Marine, OSH, Retail Compliance, Assets, and Workforce.';
           },
           show_solutions_hub: () => {
             routeTo();
