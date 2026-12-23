@@ -1,0 +1,96 @@
+{
+  "rewrites": [
+    {
+      "source": "/4c360",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brochure",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/properties",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/fm",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/marine",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/osh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/retail-compliance",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/assets",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/workforce",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/4c360/properties",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/4c360/fm",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/4c360/marine",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/4c360/osh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/4c360/retail-compliance",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/4c360/assets",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/4c360/workforce",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brochure/properties",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brochure/fm",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brochure/marine",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brochure/osh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brochure/retail-compliance",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brochure/assets",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brochure/workforce",
+      "destination": "/index.html"
+    }
+  ]
+}
